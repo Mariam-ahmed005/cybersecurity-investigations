@@ -49,7 +49,7 @@ The HTTP request revealed the executable's filename in its request URI. The corr
 - HTTP response: `200 OK`
 - Content type: `application/x-msdos-program`
 
-![Malicious file download evidence](screenshots/02-malicious-file.png)
+![Malicious file download evidence](screenshots/02-Malicious-File.png)
 
 ### Task 3 — Identifying the Network Connection
 
@@ -66,7 +66,7 @@ The connection began with a TCP three-way handshake, followed by a TLS 1.2 hands
 - Protocol: TCP / TLS 1.2
 - Relevant packets: `23431–23443`
 
-![Network connection evidence](screenshots/03-malware-network-connection.png)
+![Network connection evidence](screenshots/03-Malware-Network-Connection.png)
 
 
 ## Skills Demonstrated

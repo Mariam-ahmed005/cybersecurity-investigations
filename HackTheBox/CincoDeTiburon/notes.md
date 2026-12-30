@@ -4,7 +4,7 @@
 
 **Tool:** Wireshark
 
-Opened the provided PCAPNG capture and began inspecting HTTP traffic.
+Opened the provided PCAPNG capture and began inspecting traffic.
 
 ### Filter Used
 
@@ -100,7 +100,143 @@ The traffic confirms an established encrypted connection between the victim and 
 
 q
 
-## 5. Lessons Learned
+## 5. Task 4 – Process ID
+**Finding:** `11164`
+
+
+### Filter Used
+```text
+ip.src == 10.0.0.6
+```
+
+### Investigation
+
+Initially, I couldn't identify the PID using Wireshark 4. After researching the issue, I found that Wireshark 5 introduced the process ID display feature needed for this investigation. I updated Wireshark to version 5 and used the available process information to identify the PID associated with RobRunAimBot.exe
+
+## 6. Task 5 — Malicious Process Start Time
+
+**Answer:** `2026-12-07 02:02:40 UTC`
+
+**Investigation steps:**
+1. Applied the display filter:
+   `ip.src == 10.0.0.6`
+2. Selected the first relevant packet.
+3. Inspected its timestamp.
+4. The timestamp was displayed in UTC+4:
+   `2026-12-07T06:02:40.739164500+0400`
+5. Converted the timestamp to UTC by subtracting four hours.
+
+**Result:** `2026-12-07 02:02:40 UTC`
+
+## 7. Task 6 — Parent Process and PPID
+
+**Answer:** `firefox.exe:8368`
+
+**Investigation steps:**
+1. Located the previously identified malicious process.
+2. Inspected its parent process ID (PPID).
+3. Identified the PPID as `8368`.
+4. Applied the filter:
+   `frame.process.pid == 8368`
+5. Selected the matching result and inspected the process executable name.
+
+**Result:**
+- Parent executable: `firefox.exe`
+- PPID: `8368`
+
+
+## 8. Task 7 — Identifying the Migrated Process
+
+**Investigation approach:**
+
+1. Continued investigating traffic associated with the malicious destination IP `10.0.0.6`.
+2. Compared the process information associated with the traffic.
+3. Excluded previously identified process IDs using the following display filters:
+
+   `frame.process.pid != 8368`
+
+   `frame.process.pid != 8976`
+
+4. Inspected the remaining process activity.
+5. Identified a different process name and PID associated with the same malicious network communication.
+
+**Key observation:**
+
+The destination IP remained `10.0.0.6`, but the process name and PID changed, indicating process migration.
+
+**Result:** `explorer.exe:4680`
+
+
+
+
+## 9. Task 8 — Identifying the Exfiltration Destination
+
+**Answer:** `209.94.62.96:4321`
+
+**Investigation steps:**
+1. Applied the Wireshark display filter:
+
+   `http.request.method == "POST"`
+
+2. Reviewed the matching HTTP POST requests.
+3. Investigated the surrounding packets to understand the associated communication.
+4. Identified the destination IP address and port.
+
+**Result:**
+- Destination IP: `209.94.62.96`
+- Destination port: `4321`
+- Protocol: HTTP
+- Activity: File exfiltration
+
+
+
+
+
+## 10. Task 9 — Identifying the Exfiltrated File
+
+**Answer:** `C:\Users\Blue\Desktop\SECRET.txt`
+
+**Investigation steps:**
+1. Applied the Wireshark display filter:
+
+   `http.request.method == "POST"`
+
+2. Investigated the surrounding packets associated with the HTTP POST requests.
+3. Located a packet associated with `powershell.exe`.
+4. Right-clicked the packet and selected **Follow → TCP Stream**.
+5. Selected the first stream and inspected its contents.
+6. Located the `[Command line […]:` field, which revealed the full path of the exfiltrated file.
+
+**Result:** `C:\Users\Blue\Desktop\SECRET.txt`
+
+## 11. Task 10 — Identifying the Encryption Key
+
+**Investigation steps:**
+1. Reused the HTTP POST investigation from the previous tasks.
+2. Followed the relevant TCP stream.
+3. Inspected the PowerShell command line.
+4. Located the text encoding operation:
+
+   `[Text.Encoding]::ASCII.GetBytes('H3sN0tC0mingH0m3')`
+
+5. Identified the string inside the ASCII encoding operation as the encryption key.
+
+**Result:** `H3sN0tC0mingH0m3`
+
+## 12. Task 11 — Recovering the Secret from the Exfiltrated Document
+
+**Investigation steps:**
+1. Obtained the encrypted file `CincoDeTiburon-encrypted.enc`.
+2. Reused the encryption key identified in Task 10.
+3. Used a Python XOR decryption command to reverse the encryption.
+4. Read the decrypted file contents.
+
+**Result:** `MomStillThinksImGood123`
+
+
+
+
+## . Lessons Learned
 
 - HTTP requests can reveal downloaded filenames and hostnames.
 - HTTP response codes and content types provide additional evidence about file transfers.
@@ -108,7 +244,7 @@ q
 - TLS application data is encrypted and cannot normally be read directly from a packet capture.
 - Network activity should be correlated with other evidence before attributing it to a specific process.
 
-## 6. Questions to Explore
+## . Questions to Explore
 
 - How can endpoint telemetry identify which process initiated a network connection?
 - How can TLS traffic be investigated when payloads are encrypted?

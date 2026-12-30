@@ -69,6 +69,23 @@ The connection began with a TCP three-way handshake, followed by a TLS 1.2 hands
 ![Network connection evidence](screenshots/03-Malware-Network-Connection.png)
 
 
+### Task 4 - Identifying the Process ID
+
+**Finding:`11164`**
+
+After updating Wireshark from version 4 to version 5, I was able to access the process ID information associated with the malicious executable.
+
+The identified PID for RobRunAimBot.exe was 11164.
+
+**Process details:**
+
+Malicious file: RobRunAimBot.exe
+
+Process ID (PID): 11164
+
+Tool: Wireshark 5
+
+
 ## Skills Demonstrated
 
 - Network traffic analysis
@@ -82,3 +99,122 @@ The connection began with a TCP three-way handshake, followed by a TLS 1.2 hands
 
 - Wireshark
 - PCAPNG network capture analysis
+
+![process ID evidence](screenshots/04-processID.png)
+
+
+### Task 5 — Identifying the Malicious Process Start Time
+
+**Finding:** `2026-12-07 02:02:40 UTC`
+
+I filtered traffic using `ip.src == 10.0.0.6` and inspected the first relevant packet to identify the process start time.
+
+The timestamp was displayed in UTC+4 (`+0400`), so I converted it to UTC by subtracting four hours.
+
+**Process start time:** `2026-12-07 02:02:40 UTC`
+
+![Time Evidence](screenshots/05-time.png)
+
+
+
+### Task 6 — Identifying the Parent Process and PPID
+
+**Finding:** `firefox.exe:8368`
+
+After identifying the malicious process, I inspected its parent process ID (PPID), which was `8368`.
+
+I then used the following Wireshark display filter to locate the parent process:
+
+`frame.process.pid == 8368`
+
+By inspecting the matching process information, I identified the parent executable as `firefox.exe`.
+
+**Process details:**
+- Parent process: `firefox.exe`
+- Parent Process ID (PPID): `8368`
+
+![parent process Evidence](screenshots/06-parent-process.png)
+
+
+
+### Task 7 — Identifying the Migrated Process
+
+**Finding:** `explorer.exe:4680`
+
+The investigation revealed a change in the process associated with the malicious network traffic. Although the traffic continued to originate from the victim (`10.0.0.34`) and communicate with the same destination (`10.0.0.6`), the associated process name and PID differed.
+
+This indicated that the malicious activity had migrated to another process.
+
+**Process details:**
+- Original malicious process: `RobRunAimBot.exe`
+- Original PID: `11164`
+- Parent process: `firefox.exe`
+- Parent PID: `8368`
+- Migrated process: `explorer.exe`
+- Migrated PID: `4680`
+- Destination IP: `10.0.0.6`
+- Destination port: `9876`
+
+
+![migration Evidence](screenshots/07-migration.png)
+
+
+
+### Task 8 — Identifying the Exfiltration Destination
+
+**Finding:** `209.94.62.96:4321`
+
+The investigation identified an external destination associated with the file exfiltration activity.
+
+**Connection details:**
+- Destination IP: `209.94.62.96`
+- Destination port: `4321`
+- Activity: File exfiltration
+- Protocol: HTTP
+
+
+![Exfiltration Evidence](screenshots/08-exfilltrated-evidence.png)
+
+### Task 9 — Identifying the Exfiltrated File
+
+**Finding:** `C:\Users\Blue\Desktop\SECRET.txt`
+
+The investigation identified the full path of the file involved in the exfiltration activity by examining the HTTP POST communication and its associated TCP stream.
+
+**File details:**
+- File name: `SECRET.txt`
+- Full path: `C:\Users\Blue\Desktop\SECRET.txt`
+- Associated process: `powershell.exe`
+
+![file path evidence](screenshots/09-powershell.png)
+
+### Task 10 — Identifying the Encryption Key
+
+**Finding:** `H3sN0tC0mingH0m3`
+
+By inspecting the PowerShell command line associated with the exfiltration activity, I identified the key used to encrypt the file before it was uploaded.
+
+The command revealed that the script used ASCII encoding to convert the key into bytes before applying XOR encryption.
+
+**Encryption details:**
+- Encryption method: XOR
+- Key: `H3sN0tC0mingH0m3`
+- Exfiltration destination: `209.94.62.96:4321`
+
+![Encryption Key evidence](screenshots/10-encryption-key.png)
+
+
+### Task 11 — Recovering the Secret from the Exfiltrated Document
+
+**Finding:** `MomStillThinksImGood123`
+
+The exfiltrated document was recovered in encrypted form as `CincoDeTiburon-encrypted.enc`.
+
+Using the previously identified encryption key and the XOR encryption method revealed in the PowerShell command, I decrypted the file and inspected its contents.
+
+**File details:**
+- Encrypted file: `CincoDeTiburon-encrypted.enc`
+- Encryption method: XOR
+- Recovered secret: `MomStillThinksImGood123`
+
+![secret evidence](screenshots/11-terminal.png)

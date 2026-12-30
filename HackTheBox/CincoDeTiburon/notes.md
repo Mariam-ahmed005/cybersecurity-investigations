@@ -98,8 +98,6 @@ The communication continued through repeated TLS application-data exchanges.
 
 The traffic confirms an established encrypted connection between the victim and `10.0.0.6`. The capture alone does not establish process-level attribution.
 
-q
-
 ## 5. Task 4 – Process ID
 **Finding:** `11164`
 

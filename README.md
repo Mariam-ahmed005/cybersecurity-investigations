@@ -12,6 +12,7 @@ Hands-on investigations involving network traffic analysis, suspicious activity 
 
 | Investigation | Description |
 |---|---|
+|[Brutus](HackTheBox/Sherlocks/Brutus) | |
 |[CincoDeTiburon](HackTheBox/Sherlocks/CincoDeTiburon/README.md) | Network investigation using Wireshark, including malicious process analysis, network connections, and data exfiltration. |
 
 Each investigation includes findings, supporting evidence, and detailed notes documenting the analysis process.
@@ -39,6 +40,10 @@ A collection of useful commands, filters, and techniques encountered during prac
 cybersecurity-investigations/
 │
 ├── HackTheBox/
+|   ├── CincoDeTiburon/
+│   │   ├── README.md
+│   │   ├── notes.md
+│   │   └── screenshots/
 │   └── CincoDeTiburon/
 │       ├── README.md
 │       ├── notes.md

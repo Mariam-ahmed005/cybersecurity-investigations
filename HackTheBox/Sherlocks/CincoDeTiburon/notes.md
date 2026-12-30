@@ -233,17 +233,23 @@ The destination IP remained `10.0.0.6`, but the process name and PID changed, in
 
 
 
+## Lessons Learned
 
-## . Lessons Learned
-
-- HTTP requests can reveal downloaded filenames and hostnames.
-- HTTP response codes and content types provide additional evidence about file transfers.
-- TCP SYN, SYN-ACK and ACK packets establish a TCP connection.
+- HTTP requests can reveal downloaded filenames, hostnames, and file transfer activity.
+- HTTP POST requests can help identify potential data exfiltration.
+- TCP three-way handshakes help establish how network connections are initiated.
 - TLS application data is encrypted and cannot normally be read directly from a packet capture.
-- Network activity should be correlated with other evidence before attributing it to a specific process.
+- Process IDs and process information can help correlate network activity with running processes.
+- Process migration can be investigated by identifying changes in the process associated with suspicious network activity.
+- PowerShell command-line arguments can reveal file paths, encryption methods, and other details of malicious activity.
+- XOR encryption can be reversed when the encryption key and method are known.
+- Timestamp time zones must be considered when converting process start times to UTC.
+- Multiple sources of evidence should be correlated before drawing conclusions about malicious activity.
 
-## . Questions to Explore
+## Questions to Explore
 
-- How can endpoint telemetry identify which process initiated a network connection?
-- How can TLS traffic be investigated when payloads are encrypted?
-- What additional evidence would help establish whether a destination is malicious?
+- How can endpoint telemetry provide more reliable process-to-network connection attribution?
+- How can encrypted network traffic be investigated when decryption keys are unavailable?
+- What other techniques can attackers use to hide data exfiltration?
+- How can process injection and process migration be detected through endpoint monitoring?
+- What are the limitations of relying solely on packet captures during malware investigations?

@@ -12,7 +12,7 @@ Hands-on investigations involving network traffic analysis, suspicious activity 
 
 | Investigation | Description |
 |---|---|
-| [CincoDeTiburon](HackTheBox/CincoDeTiburon/README.md) | Network investigation using Wireshark, including malicious process analysis, network connections, and data exfiltration. |
+|[CincoDeTiburon](HackTheBox/Sherlocks/CincoDeTiburon/README.md) | Network investigation using Wireshark, including malicious process analysis, network connections, and data exfiltration. |
 
 Each investigation includes findings, supporting evidence, and detailed notes documenting the analysis process.
 

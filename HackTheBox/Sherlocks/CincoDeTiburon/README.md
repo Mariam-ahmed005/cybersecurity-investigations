@@ -4,9 +4,15 @@
 
 A network forensics investigation involving the analysis of a PCAPNG capture to identify a malicious executable download and investigate subsequent network communication.
 
-**Platform:** Hack The Box  
-**Category:** Network Forensics  
-**Tool:** Wireshark
+
+## Challenge Information
+
+- **Platform:** [Hack The Box](https://www.hackthebox.com/)
+- **Challenge:** CincoDeTiburon
+- **Category:** Sherlock
+- **Focus:** Network Traffic Analysis and Digital Forensics
+- **Tool:** Wireshark
+
 
 ## Investigation Objectives
 

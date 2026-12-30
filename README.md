@@ -12,7 +12,7 @@ Hands-on investigations involving network traffic analysis, suspicious activity 
 
 | Investigation | Description |
 |---|---|
-|[Brutus](HackTheBox/Sherlocks/Brutus) | |
+|[Brutus](HackTheBox/Sherlocks/Brutus) |Linux log investigation involving SSH brute-force activity, compromised accounts, session analysis, and persistence detection. |
 |[CincoDeTiburon](HackTheBox/Sherlocks/CincoDeTiburon/README.md) | Network investigation using Wireshark, including malicious process analysis, network connections, and data exfiltration. |
 
 Each investigation includes findings, supporting evidence, and detailed notes documenting the analysis process.
@@ -40,14 +40,14 @@ A collection of useful commands, filters, and techniques encountered during prac
 cybersecurity-investigations/
 │
 ├── HackTheBox/
-|   ├── CincoDeTiburon/
+|   ├── Brutus/
 │   │   ├── README.md
 │   │   ├── notes.md
-│   │   └── screenshots/
+│   │   └── Screenshots-Brutus/
 │   └── CincoDeTiburon/
 │       ├── README.md
 │       ├── notes.md
-│       └── screenshots/
+│       └── screenshots-CincoDeTiburon/
 │
 ├── Tools/
 │   ├── README.md
